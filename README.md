@@ -4,6 +4,8 @@
 
 A web-based delivery platform for ESG advisory firms. Persian (RTL) is the default language, with one-click switching to English (LTR).
 
+نسخه آنلاین: https://app-esgset.pages.dev
+
 ## امکانات / Features
 
 - **داشبورد پرتفوی**: شاخص‌های کلیدی، سلامت پرتفوی، مهلت‌های نزدیک، اقدامات نیازمند توجه و فعالیت اخیر.
