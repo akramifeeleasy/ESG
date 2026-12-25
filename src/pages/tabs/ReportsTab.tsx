@@ -15,9 +15,10 @@ const REPORT_META: Record<ReportType, { icon: typeof FileText; accent: string }>
   materiality: { icon: Target, accent: '#1f8a62' },
   gap: { icon: ListChecks, accent: '#6b5aa6' },
   actions: { icon: ClipboardCheck, accent: '#3b6fa8' },
+  sustainability: { icon: FileText, accent: '#1f6b52' },
 };
 
-const ORDER: ReportType[] = ['full', 'readiness', 'materiality', 'gap', 'actions'];
+const ORDER: ReportType[] = ['full', 'readiness', 'materiality', 'gap', 'actions', 'sustainability'];
 
 function downloadClientJson(client: Client) {
   const blob = new Blob([JSON.stringify(client, null, 2)], { type: 'application/json' });

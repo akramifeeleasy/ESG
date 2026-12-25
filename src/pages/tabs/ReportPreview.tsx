@@ -57,7 +57,7 @@ export default function ReportPreview({
   const shownAt = fmtDateLong(now, lang);
 
   const show = (section: 'readiness' | 'materiality' | 'gap' | 'data' | 'actions') => {
-    if (type === 'full') return true;
+    if (type === 'full' || type === 'sustainability') return true;
     return type === section;
   };
 
@@ -119,6 +119,14 @@ export default function ReportPreview({
           <div><small>{t('rep.preparedBy')}</small><strong>{lead ? tv(lead.name) : tv(state.firmName)}</strong></div>
           <div><small>{t('common.deadline')}</small><strong>{fmtDate(client.deadline, lang, true)}</strong></div>
           <div><small>{t('common.stage')}</small><strong>{t(`stage.${client.stage}`)}</strong></div>
+          {type === 'sustainability' && (
+            <>
+              <div><small>{t('rep.sustScope')}</small><strong>{tv(client.reportScope)}</strong></div>
+              <div><small>{t('rep.sustFreq')}</small><strong>{t(`rep.freq.${client.reportingFrequency}`)}</strong></div>
+              <div><small>{t('rep.sustAssurance')}</small><strong>{t(`rep.assurance.${client.assurance}`)}</strong></div>
+              <div><small>{t('rep.sustAccountable')}</small><strong>{tv(client.accountabilityContact)}{client.accountabilityPhone ? ` · ${client.accountabilityPhone}` : ''}</strong></div>
+            </>
+          )}
         </div>
 
         <section className="rp-section">

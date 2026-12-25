@@ -15,12 +15,35 @@ import Library from './pages/Library';
 import Methodology from './pages/Methodology';
 import Settings from './pages/Settings';
 
+function migrateState(parsed: any): AppState | null {
+  if (!parsed || !Array.isArray(parsed.clients)) return null;
+  if (parsed.version === STATE_VERSION) return parsed as AppState;
+  if (parsed.version === 3) {
+    const clients = (parsed.clients as any[]).map((c) => ({
+      ...c,
+      risks: Array.isArray(c.risks) ? c.risks : [],
+      assurance: c.assurance ?? 'none',
+      reportingFrequency: c.reportingFrequency ?? 'annual',
+      accountabilityContact: c.accountabilityContact ?? { fa: 'رابط گزارش‌دهی', en: 'Reporting contact' },
+      accountabilityPhone: c.accountabilityPhone ?? '',
+      reportScope: c.reportScope ?? { fa: 'دامنه شرکت', en: 'Company scope' },
+      labelStatus: c.labelStatus ?? 'none',
+      labelYear: c.labelYear ?? null,
+      awardStatus: c.awardStatus ?? 'none',
+      stakeholders: (c.stakeholders ?? []).map((s: any) => ({ ...s, engagements: Array.isArray(s.engagements) ? s.engagements : [] })),
+    }));
+    return { ...parsed, version: STATE_VERSION, clients } as AppState;
+  }
+  return null;
+}
+
 function loadInitial(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as AppState;
-      if (parsed && parsed.version === STATE_VERSION && Array.isArray(parsed.clients)) return parsed;
+      const parsed = JSON.parse(raw);
+      const migrated = migrateState(parsed);
+      if (migrated) return migrated;
     }
   } catch {
     /* fall through to seed */

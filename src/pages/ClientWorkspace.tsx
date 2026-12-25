@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import {
-  CalendarDays, ClipboardCheck, Database, FileText, LayoutDashboard, ListChecks, Pencil, Target, Users,
+  AlertTriangle, CalendarDays, ClipboardCheck, Database, FileText, LayoutDashboard, ListChecks, Pencil, Shield, Target, Users,
 } from 'lucide-react';
 import { useApp } from '../context';
 import { frameworkById } from '../data/content';
@@ -18,8 +18,9 @@ import GapTab from './tabs/GapTab';
 import DataTab from './tabs/DataTab';
 import ActionsTab from './tabs/ActionsTab';
 import ReportsTab from './tabs/ReportsTab';
+import RisksTab from './tabs/RisksTab';
 
-const TABS = ['overview', 'materiality', 'stakeholders', 'gaps', 'data', 'actions', 'reports'] as const;
+const TABS = ['overview', 'materiality', 'stakeholders', 'gaps', 'data', 'actions', 'risks', 'reports'] as const;
 type TabKey = typeof TABS[number];
 
 export default function ClientWorkspace() {
@@ -52,6 +53,7 @@ export default function ClientWorkspace() {
     { key: 'gaps', label: t('tab.gaps'), icon: ListChecks, badge: fmtPct(gapCoverage(client), lang) },
     { key: 'data', label: t('tab.data'), icon: Database, badge: fmtNum(client.dataRequests.length, lang) },
     { key: 'actions', label: t('tab.actions'), icon: ClipboardCheck, badge: fmtNum(openAct, lang) },
+    { key: 'risks', label: t('tab.risks'), icon: AlertTriangle, badge: fmtNum(client.risks.length, lang) },
     { key: 'reports', label: t('tab.reports'), icon: FileText, badge: fmtNum(client.reports.length, lang) },
   ];
 
@@ -102,6 +104,7 @@ export default function ClientWorkspace() {
         {activeTab === 'gaps' && <GapTab client={client} onEditClient={() => setEditOpen(true)} />}
         {activeTab === 'data' && <DataTab client={client} />}
         {activeTab === 'actions' && <ActionsTab client={client} />}
+        {activeTab === 'risks' && <RisksTab client={client} />}
         {activeTab === 'reports' && <ReportsTab client={client} />}
       </div>
 

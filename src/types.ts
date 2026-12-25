@@ -12,8 +12,33 @@ export type StakeholderStatus = 'todo' | 'planned' | 'engaged';
 export type DataStatus = 'requested' | 'in_progress' | 'submitted' | 'validated';
 export type ActionStatus = 'planned' | 'in_progress' | 'done';
 export type Priority = 'low' | 'medium' | 'high';
-export type ReportType = 'full' | 'materiality' | 'gap' | 'actions' | 'readiness';
+export type ReportType = 'full' | 'materiality' | 'gap' | 'actions' | 'readiness' | 'sustainability';
 export type GapStatus = 0 | 1 | 2;
+export type RiskStatus = 'open' | 'mitigated' | 'closed';
+export type AssuranceLevel = 'none' | 'limited' | 'reasonable';
+export type ReportingFrequency = 'annual' | 'biennial';
+export type LabelStatus = 'none' | 'applied' | 'awarded';
+export type AwardStatus = 'none' | 'nominated' | 'awarded';
+
+export interface Risk {
+  id: string;
+  title: Bi;
+  category: Pillar | 'strategy';
+  likelihood: number;
+  impact: number;
+  mitigation: Bi;
+  ownerId: string;
+  status: RiskStatus;
+}
+
+export interface EngagementRecord {
+  id: string;
+  date: string;
+  method: Bi;
+  summary: Bi;
+  nextStep: Bi;
+}
+
 
 export interface TeamMember {
   id: string;
@@ -50,6 +75,7 @@ export interface Stakeholder {
   interest: number;
   channel: Bi;
   status: StakeholderStatus;
+  engagements: EngagementRecord[];
 }
 
 export interface GapReqDef {
@@ -164,6 +190,15 @@ export interface Client {
   dataRequests: DataRequest[];
   actions: Action[];
   reports: ReportRecord[];
+  risks: Risk[];
+  assurance: AssuranceLevel;
+  reportingFrequency: ReportingFrequency;
+  accountabilityContact: Bi;
+  accountabilityPhone: string;
+  reportScope: Bi;
+  labelStatus: LabelStatus;
+  labelYear: number | null;
+  awardStatus: AwardStatus;
   createdAt: string;
 }
 

@@ -172,6 +172,24 @@ export default function OverviewTab({ client, onEditClient }: { client: Client; 
         <section className="card">
           <div className="card-head">
             <div>
+              <h2 className="card-title">{t('ov.reportSettingsTitle')}</h2>
+              <p className="card-sub">{t('ov.reportSettingsSub')}</p>
+            </div>
+            <button type="button" className="text-link" onClick={onEditClient}>{t('workspace.edit')} <ForwardArrow size={14} /></button>
+          </div>
+          <div className="report-settings-list">
+            <div className="rs-row"><small>{t('rep.sustScope')}</small><strong>{tv(client.reportScope)}</strong></div>
+            <div className="rs-row"><small>{t('rep.sustFreq')}</small><strong>{t(`rep.freq.${client.reportingFrequency}`)}</strong></div>
+            <div className="rs-row"><small>{t('rep.sustAssurance')}</small><strong>{t(`rep.assurance.${client.assurance}`)}</strong></div>
+            <div className="rs-row"><small>{t('rep.sustAccountable')}</small><strong>{tv(client.accountabilityContact)}{client.accountabilityPhone ? ` · ${client.accountabilityPhone}` : ''}</strong></div>
+            <div className="rs-row"><small>{t('form.labelStatus')}</small><strong>{t(`form.label${client.labelStatus === 'none' ? 'None' : client.labelStatus === 'applied' ? 'Applied' : 'Awarded'}`)}{client.labelYear ? ` · ${fmtNum(client.labelYear, lang)}` : ''}</strong></div>
+            <div className="rs-row"><small>{t('form.awardStatus')}</small><strong>{t(`form.award${client.awardStatus === 'none' ? 'None' : client.awardStatus === 'nominated' ? 'Nominated' : 'Won'}`)}</strong></div>
+          </div>
+        </section>
+
+        <section className="card">
+          <div className="card-head">
+            <div>
               <h2 className="card-title">{t('ov.team')}</h2>
               <p className="card-sub">{t('ov.readinessSub').replace(/.*/, t('common.team'))}</p>
             </div>

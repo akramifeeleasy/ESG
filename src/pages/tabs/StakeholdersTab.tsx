@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus } from 'lucide-react';
-import type { Client, Stakeholder, StakeholderStatus } from '../../types';
+import type { Client, EngagementRecord, Stakeholder, StakeholderStatus } from '../../types';
 import { useApp } from '../../context';
 import { stakeholderGroups } from '../../data/content';
 import { highPriorityStakeholders, makeId, normalizeBi, stakeholderCoverage } from '../../lib/esg';
@@ -66,6 +66,11 @@ function StakeholderModal({
   const [interest, setInterest] = useState(3);
   const [channel, setChannel] = useState('');
   const [status, setStatus] = useState<StakeholderStatus>('planned');
+  const [engagements, setEngagements] = useState<EngagementRecord[]>([]);
+  const [engDate, setEngDate] = useState('');
+  const [engMethod, setEngMethod] = useState('');
+  const [engSummary, setEngSummary] = useState('');
+  const [engNext, setEngNext] = useState('');
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -80,6 +85,7 @@ function StakeholderModal({
       setInterest(item.interest);
       setChannel(tv(item.channel));
       setStatus(item.status);
+      setEngagements(item.engagements ?? []);
     } else {
       setGroupIdx(1);
       setNameFa(stakeholderGroups[1].name.fa);
@@ -88,6 +94,7 @@ function StakeholderModal({
       setInterest(3);
       setChannel('');
       setStatus('planned');
+      setEngagements([]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, item?.id]);
@@ -99,6 +106,19 @@ function StakeholderModal({
     setNameEn(g.name.en);
   };
 
+  const addEngagement = () => {
+    if (!engSummary.trim() && !engMethod.trim()) return;
+    const rec: EngagementRecord = {
+      id: makeId('eng'),
+      date: engDate || new Date().toISOString().slice(0, 10),
+      method: normalizeBi(engMethod.trim(), engMethod.trim()),
+      summary: normalizeBi(engSummary.trim(), engSummary.trim()),
+      nextStep: normalizeBi(engNext.trim(), engNext.trim()),
+    };
+    setEngagements((prev) => [rec, ...prev]);
+    setEngDate(''); setEngMethod(''); setEngSummary(''); setEngNext('');
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const name = normalizeBi(nameFa, nameEn);
@@ -108,6 +128,7 @@ function StakeholderModal({
     const payload = {
       name, group, influence, interest, status,
       channel: normalizeBi(channel.trim(), channel.trim()),
+      engagements,
     };
     if (item) {
       updateClient(clientId, (c) => ({ ...c, stakeholders: c.stakeholders.map((s) => (s.id === item.id ? { ...s, ...payload } : s)) }), { type: 'stakeholder_updated', entityId: item.id });
@@ -171,6 +192,23 @@ function StakeholderModal({
               ))}
             </div>
           </div>
+        </div>
+        <div className="engagement-log" style={{ marginTop: 16 }}>
+          <h4 style={{ margin: '0 0 8px' }}>{t('st.engagementLog')}</h4>
+          {engagements.length === 0 && <p className="muted-card-text">{t('st.engagementEmpty')}</p>}
+          {engagements.map((e) => (
+            <div key={e.id} className="engagement-row" style={{ padding: 8, border: '1px solid var(--border)', borderRadius: 8, marginBottom: 6 }}>
+              <strong>{e.date}</strong> · {tv(e.method)} — {tv(e.summary)}
+              {e.nextStep.fa && <div><small>{t('st.engagementNext')}: {tv(e.nextStep)}</small></div>}
+            </div>
+          ))}
+          <div className="form-grid" style={{ marginTop: 8 }}>
+            <Field label={t('st.engagementDate')}><input type="date" className="input" value={engDate} onChange={(e) => setEngDate(e.target.value)} /></Field>
+            <Field label={t('st.engagementMethod')}><input className="input" value={engMethod} onChange={(e) => setEngMethod(e.target.value)} /></Field>
+            <Field label={t('st.engagementSummary')} className="span-2"><input className="input" value={engSummary} onChange={(e) => setEngSummary(e.target.value)} /></Field>
+            <Field label={t('st.engagementNext')} className="span-2"><input className="input" value={engNext} onChange={(e) => setEngNext(e.target.value)} /></Field>
+          </div>
+          <button type="button" className="btn btn-secondary btn-sm" style={{ marginTop: 8 }} onClick={addEngagement}>{t('st.engagementAdd')}</button>
         </div>
       </form>
     </Modal>

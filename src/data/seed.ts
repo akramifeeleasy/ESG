@@ -6,7 +6,7 @@ import { actionLibrary, dataLibrary, DEFAULT_DATA_ORDER, frameworkDefs, stakehol
 import { addDaysISO, blankGap, bi, isoOf, makeId } from '../lib/esg';
 
 export const STORAGE_KEY = 'madar-esg-state-v1';
-export const STATE_VERSION = 3;
+export const STATE_VERSION = 4;
 export const DEFAULT_THRESHOLD = 3.5;
 
 /* deterministic pseudo random */
@@ -97,6 +97,7 @@ function makeStakeholders(seed: number, stage: Stage): Stakeholder[] {
       interest: Math.min(5, Math.max(1, baseInt[gid] + (rnd(seed + i * 5 + 3) > 0.55 ? 1 : rnd(seed + i * 7) < 0.2 ? -1 : 0))),
       channel: channels[gid],
       status,
+      engagements: [],
     };
   });
 }
@@ -311,6 +312,15 @@ function makeSeedClient(spec: SeedSpec, team: TeamMember[]): Client {
     dataRequests: makeDataRequests(spec.seed, spec.stage, team, spec.leadId),
     actions: makeActions(spec.seed, spec.stage, topics, spec.leadId, team),
     reports: makeReports(spec.seed, spec.stage, spec.leadId),
+    risks: [],
+    assurance: 'none',
+    reportingFrequency: 'annual',
+    accountabilityContact: bi('رابط گزارش‌دهی', 'Reporting contact'),
+    accountabilityPhone: '',
+    reportScope: bi('دامنه شرکت (بدون شرکت‌های زیرمجموعه)', 'Company scope (excluding subsidiaries)'),
+    labelStatus: 'none',
+    labelYear: null,
+    awardStatus: 'none',
     createdAt: isoOf(created),
   };
 }
@@ -417,6 +427,14 @@ export function newClientBlank(input: {
   contactEmail: string;
   deadline: string;
   description: Bi;
+  assurance?: 'none' | 'limited' | 'reasonable';
+  reportingFrequency?: 'annual' | 'biennial';
+  labelStatus?: 'none' | 'applied' | 'awarded';
+  labelYear?: number | null;
+  awardStatus?: 'none' | 'nominated' | 'awarded';
+  reportScope?: Bi;
+  accountabilityContact?: Bi;
+  accountabilityPhone?: string;
 }): Client {
   const topics: Topic[] = topicLibrary.map((def) => ({
     id: makeId('top'),
@@ -441,6 +459,7 @@ export function newClientBlank(input: {
       influence: [5, 4, 5, 3][i], interest: [5, 4, 5, 4][i],
       channel: bi('تعیین کانال تعامل', 'Engagement channel to be defined'),
       status: 'todo',
+      engagements: [],
     };
   });
   return {
@@ -460,6 +479,15 @@ export function newClientBlank(input: {
     dataRequests,
     actions: [],
     reports: [],
+    risks: [],
+    assurance: input.assurance ?? 'none',
+    reportingFrequency: input.reportingFrequency ?? 'annual',
+    accountabilityContact: input.accountabilityContact ?? bi('رابط گزارش‌دهی', 'Reporting contact'),
+    accountabilityPhone: input.accountabilityPhone ?? '',
+    reportScope: input.reportScope ?? bi('دامنه شرکت (بدون شرکت‌های زیرمجموعه)', 'Company scope (excluding subsidiaries)'),
+    labelStatus: input.labelStatus ?? 'none',
+    labelYear: input.labelYear ?? null,
+    awardStatus: input.awardStatus ?? 'none',
     createdAt: isoOf(new Date()),
   };
 }
