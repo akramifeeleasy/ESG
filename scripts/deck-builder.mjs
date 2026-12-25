@@ -237,7 +237,7 @@ function makeDeck(PptxGenJS, C, FONT, L, assetsDir, faNum) {
       [T('ذی‌نفعان', 'Stakeholders'), T('ماتریس قدرت–علاقه، گروه‌های ذی‌نفع و پیگیری وضعیت مشارکت', 'Power–interest matrix, stakeholder groups and engagement tracking')],
       [T('شکاف انطباق', 'Compliance gap'), T('چهار چارچوب جهانی، ۳۲ الزام و درصد پوشش محاسبه‌شده', 'Four global frameworks, 32 requirements and a calculated coverage rate')],
       [T('داده و شواهد', 'Data & evidence'), T('مسئول، مهلت، مقدار، شاهد و وضعیت روشن برای هر درخواست داده', 'Owner, due date, value, evidence and clear status for every data request')],
-      [T('اقدام و گزارش', 'Action & reporting'), T('کانبان سه‌ستونه اقدام‌ها و پنج نوع گزارش با پیش‌نمایش و PDF', 'Three-column action kanban and five report types with preview and PDF')],
+             [T('اقدام و گزارش', 'Action & reporting'), T('کانبان سه‌ستونه اقدام‌ها و شش نوع گزارش با پیش‌نمایش و PDF', 'Three-column action kanban and six report types with preview and PDF')],
     ];
     feats.forEach((f, idx) => {
       const c = idx % 3, row = Math.floor(idx / 3);
@@ -385,7 +385,7 @@ function makeDeck(PptxGenJS, C, FONT, L, assetsDir, faNum) {
         raw(t[2], { x: tx + 0.08, y: y + 0.68, w: 1.56, h: 0.26, fontSize: f ? 9.5 : 9, color: C.muted });
         raw(t[3], { x: tx + 0.08, y: y + 0.94, w: 1.56, h: 0.4, fontSize: t[5], bold: true, color: t[4] });
       });
-      raw(M('ماتریس مادی‌بودن  ·  شکاف انطباق  ·  داده و شواهد  ·  برنامه اقدام  ·  گزارش‌ها', 'Materiality matrix  ·  Gap assessment  ·  Data & evidence  ·  Action plan  ·  Reports'), { x: x + 0.23, y: y + 1.66, w: 5.37, h: 0.5, fontSize: f ? 10.5 : 10, color: C.muted, valign: 'middle' });
+      raw(M('ماتریس مادی‌بودن  ·  شکاف انطباق  ·  داده و شواهد  ·  برنامه اقدام  ·  ریسک‌ها  ·  گزارش‌ها', 'Materiality matrix  ·  Gap assessment  ·  Data & evidence  ·  Action plan  ·  Risks  ·  Reports'), { x: x + 0.23, y: y + 1.66, w: 5.37, h: 0.5, fontSize: f ? 10.5 : 10, color: C.muted, valign: 'middle' });
       s.addText(f ? 'راست‌به‌چپ' : 'LTR', { fontFace: FONT, rtlMode: false, align: 'center', valign: 'middle', margin: 0, x: x + 4.05, y: y + 2.2, w: 1.55, h: 0.34, fontSize: 10, bold: true, color: C.white, shape: pptx.ShapeType.roundRect, rectRadius: 0.17, fill: { color: f ? C.b600 : C.blue }, line: { color: f ? C.b600 : C.blue, width: 0.5 } });
     };
     mock(fa ? 6.85 : 0.65, 'fa');
