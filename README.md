@@ -4,7 +4,7 @@
 
 A web-based delivery platform for ESG advisory firms. Persian (RTL) is the default language, with one-click switching to English (LTR).
 
-نسخه آنلاین: https://app-esgset.pages.dev
+نسخه آنلاین: https://app-madar-esg.pages.dev (نشانی پیشین: https://app-esgset.pages.dev)
 
 ## امکانات / Features
 
@@ -36,7 +36,10 @@ npm run build    # output: dist/
 ## مستندات ارائه / Board materials
 
 - `docs/Madar-ESG-Introduction.docx` — سند معرفی برای هیئت مدیره
-- `docs/Madar-ESG-Board-Deck.pptx` — ارائه ۱۰ اسلایدی
+- `docs/Madar-ESG-Board-Deck-FA.pptx` — ارائه ۱۷ اسلایدی فارسی
+- `docs/Madar-ESG-Board-Deck-EN.pptx` — ارائه ۱۷ اسلایدی انگلیسی
+
+بازتولید اسناد: از پوشه‌ای که `docx` و `pptxgenjs` در آن نصب است، `OUT_DIR=<project>/docs node scripts/generate-board-materials.mjs` را اجرا کنید. تصاویر داشبورد در `scripts/assets/` نگهداری می‌شوند.
 
 ## فناوری / Stack
 
