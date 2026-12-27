@@ -4,9 +4,9 @@
 
 A web-based delivery platform for ESG advisory firms. Persian (RTL) is the default language, with one-click switching to English (LTR).
 
-نسخه آنلاین: https://akramifeeleasy.github.io/ESG/ — بدون نیاز به فیلترشکن (GitHub Pages)
+نسخه آنلاین (اصلی): https://madar.bineshmana.ir/ — دامنهٔ bineshmana.ir روی کلودفلیر (پروژه Pages با نام app-madar-esg).
 
-نسخه پشتیبان: https://app-madar-esg.pages.dev — دامنهٔ pages.dev از سوی ایران فیلتر می‌شود و روی برخی شبکه‌ها فقط با فیلترشکن باز می‌شود.
+نسخه‌های پشتیبان: https://akramifeeleasy.github.io/ESG/ (GitHub Pages) و https://app-madar-esg.pages.dev (دامنهٔ pages.dev از سوی ایران فیلتر می‌شود و روی برخی شبکه‌ها فقط با فیلترشکن باز می‌شود).
 
 ## امکانات / Features
 
@@ -48,7 +48,7 @@ npm run build    # output: dist/
 
 ## فناوری / Stack
 
-React 19, TypeScript, Vite 6, React Router (HashRouter), lucide-react, Vazirmatn font. استقرار اصلی روی GitHub Pages (شاخه `gh-pages`، خروجی `dist` با `base: './'`) و نسخه پشتیبان روی Cloudflare Pages.
+React 19, TypeScript, Vite 6, React Router (HashRouter), lucide-react, Vazirmatn font. استقرار اصلی روی Cloudflare Pages (پروژه `app-madar-esg` با دامنهٔ اختصاصی `madar.bineshmana.ir`) و نسخه‌های پشتیبان روی GitHub Pages (شاخه `gh-pages`) و `app-madar-esg.pages.dev`.
 
 ### انتشار روی GitHub Pages
 
