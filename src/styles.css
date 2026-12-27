@@ -1459,18 +1459,18 @@ select.input {
   .sidebar-scrim.show { opacity: 1; pointer-events: auto; }
   .menu-btn { display: inline-flex; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .overview-grid { grid-template-columns: 1fr; }
-  .mat-top-grid { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .mat-top-grid { grid-template-columns: minmax(0, 1fr); }
   .meth-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .settings-grid { grid-template-columns: 1fr; }
+  .settings-grid { grid-template-columns: minmax(0, 1fr); }
   .topbar { padding: 0 22px; }
   .page { padding: 18px 22px 54px; }
 }
 
 @media (max-width: 860px) {
   .stat-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kanban { grid-template-columns: 1fr; }
+  .kanban { grid-template-columns: minmax(0, 1fr); }
   .client-hero { flex-direction: column; align-items: flex-start; padding: 22px; gap: 16px; }
   .client-hero-side { width: 100%; justify-content: space-between; }
   .client-hero-text h1 { font-size: 1.4rem; }
@@ -1482,8 +1482,8 @@ select.input {
   .req-row { flex-direction: column; align-items: stretch; gap: 9px; }
   .req-status { width: 100%; }
   .status-opt { flex: 1; text-align: center; }
-  .pillar-progress-grid { grid-template-columns: 1fr; gap: 12px; }
-  .principles-grid { grid-template-columns: 1fr; }
+  .pillar-progress-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .principles-grid { grid-template-columns: minmax(0, 1fr); }
   .report-paper { padding: 30px 22px 26px; }
   .rp-meta-row { grid-template-columns: repeat(2, 1fr); }
   .rp-metrics { grid-template-columns: repeat(2, 1fr); }
@@ -1493,7 +1493,7 @@ select.input {
 }
 
 @media (max-width: 720px) {
-  .dash-grid { grid-template-columns: 1fr; }
+  .dash-grid { grid-template-columns: minmax(0, 1fr); }
   .portfolio-card, .pipeline-card, .deadlines-card, .attention-card, .activity-card { grid-column: 1 / -1; }
   .portfolio-row { grid-template-columns: minmax(0, 1fr) auto 16px; row-gap: 6px; }
   .portfolio-stage { grid-column: 2; grid-row: 1; }
@@ -1501,12 +1501,12 @@ select.input {
   .portfolio-days { grid-column: 1 / 3; grid-row: 3; }
   .portfolio-row .row-chevron { grid-column: 3; grid-row: 1 / 4; align-self: center; }
   .page-head h1 { font-size: 1.55rem; }
-  .form-grid { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); }
   .span-2 { grid-column: auto; }
-  .check-grid { grid-template-columns: 1fr; }
-  .client-grid { grid-template-columns: 1fr; }
-  .report-grid { grid-template-columns: 1fr; }
-  .meth-steps { grid-template-columns: 1fr 1fr; }
+  .check-grid { grid-template-columns: minmax(0, 1fr); }
+  .client-grid { grid-template-columns: minmax(0, 1fr); }
+  .report-grid { grid-template-columns: minmax(0, 1fr); }
+  .meth-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topbar { height: 62px; padding: 0 14px; }
   .page { padding: 14px 14px 48px; }
   .today-chip { font-size: .72rem; }
@@ -1522,7 +1522,7 @@ select.input {
   .report-paper { padding: 24px 16px 20px; font-size: 12px; }
   .report-overlay { padding: 0 8px 30px; }
   .rp-title-block h1 { font-size: 1.4rem; }
-  .rp-data-summary { grid-template-columns: 1fr; }
+  .rp-data-summary { grid-template-columns: minmax(0, 1fr); }
   .rp-metrics { grid-template-columns: repeat(2, 1fr); }
   .team-setting-row { flex-wrap: wrap; }
   .team-setting-counts { width: 100%; justify-content: flex-start; padding-inline-start: 51px; }
@@ -1535,15 +1535,15 @@ select.input {
 }
 
 @media (max-width: 480px) {
-  .kpi-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: minmax(0, 1fr); }
   .stat-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
   .stat-card { padding: 12px; gap: 8px; }
   .stat-card strong { font-size: 1.08rem; }
-  .meth-steps { grid-template-columns: 1fr; }
+  .meth-steps { grid-template-columns: minmax(0, 1fr); }
   .lang-switch button { padding: 4px 8px; }
   .client-hero-side { flex-direction: row-reverse; }
   .topbar-actions { gap: 6px; }
-  .today-chip span { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
+  .today-chip span { display: inline-block; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 }
 
 /* ------------------------------ print -------------------------------- */
